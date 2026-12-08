@@ -3,14 +3,16 @@ import { Card } from './Card';
 import { getWeather } from '../../api';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { WeatherIcon } from '../weatherIcon';
+import type { Coords } from '../../types';
 
 type DailyForcastProps = {
+  coords: Coords;
 }
 
-export function DailyForcast(props: DailyForcastProps) {
+export function DailyForcast({ coords }: DailyForcastProps) {
   const { data } = useSuspenseQuery({
-    queryKey: ['weather'],
-    queryFn: () => getWeather({ lat: 10, lon: 25 })
+   queryKey: ['weather',coords],
+    queryFn: () => getWeather(coords)
   })
 
   return (

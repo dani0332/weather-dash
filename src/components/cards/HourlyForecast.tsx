@@ -3,14 +3,16 @@ import { Card } from './Card';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getWeather } from '../../api';
 import { WeatherIcon } from '../weatherIcon';
+import type { Coords } from '../../types';
 
 type HourlyForecastProps = {
+  coords: Coords;
 }
 
-export function HourlyForecast(props: HourlyForecastProps) {
+export function HourlyForecast({ coords }: HourlyForecastProps) {
   const { data } = useSuspenseQuery({
-    queryKey: ['weather'],
-    queryFn: () => getWeather({ lat: 10, lon: 25 })
+   queryKey: ['weather',coords],
+    queryFn: () => getWeather(coords)
   })
 
   return (

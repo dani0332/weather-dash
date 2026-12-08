@@ -10,16 +10,18 @@ import Pressure from "/src/assets/pressure.svg?react";
 import Cloudy from "/src/assets/cloudy.svg?react";
 import Brightness from "/src/assets/brightness.svg?react";
 import Uparrow from "/src/assets/uparrow.svg?react";
+import type { Coords } from '../../types';
 
 
 type AdditionalInfoProps = {
+  coords: Coords;
 }
 
-export function AdditionalInfo(props: AdditionalInfoProps) {
+export function AdditionalInfo({ coords }: AdditionalInfoProps) {
 
   const { data } = useSuspenseQuery({
-    queryKey: ['weather'],
-    queryFn: () => getWeather({ lat: 10, lon: 25 })
+   queryKey: ['weather',coords],
+    queryFn: () => getWeather(coords)
   })
 
   return (

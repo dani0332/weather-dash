@@ -3,14 +3,19 @@ import { getWeather } from '../../api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Card } from './Card';
 import { WeatherIcon } from '../weatherIcon';
+import type { Coords } from '../../types';
 
 type CurrentWeatherProps = {
+  coords: Coords;
 }
 
-export function CurrentWeather(props: CurrentWeatherProps) {
+export function CurrentWeather({ coords }: CurrentWeatherProps) {
+  
+  
+  console.log("curr wea ", coords);
   const { data } = useSuspenseQuery({
-    queryKey: ['weather'],
-    queryFn: () => getWeather({ lat: 10, lon: 25 })
+    queryKey: ['weather', coords],
+    queryFn: () => getWeather(coords)
   })
 
   return (
@@ -46,12 +51,7 @@ export function CurrentWeather(props: CurrentWeatherProps) {
           <p className="text-gray-500">Wind:</p>
           <p className="text-3xl">{Math.round(data?.current?.wind_speed)} mph</p>
         </div>
-
       </div>
-
-
-
-
     </Card>
   );
 }
